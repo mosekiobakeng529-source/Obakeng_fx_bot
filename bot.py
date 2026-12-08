@@ -301,4 +301,34 @@ def main():
     threading.Thread(target=message_loop, daemon=True).start()
     start_msg = "Obakeng Bot RESTARTED - v5.4 FINAL"
     start_msg = start_msg + NL + NL
-    start_msg
+    start_msg = start_msg + "PROBLEM-PROOF + ADVANCED" + NL
+    start_msg = start_msg + "Real FVG check" + NL
+    start_msg = start_msg + "No duplicate signals" + NL
+    start_msg = start_msg + "2h Cooldown per pair" + NL
+    start_msg = start_msg + "3 Pairs: EURUSD + GOLD + GBPUSD" + NL
+    start_msg = start_msg + "SMC Zone to Zone 15M" + NL + NL
+    start_msg = start_msg + "Try me now: Send /status"
+    send(start_msg)
+    print("Bot v5.4 started")
+    last_heartbeat = 0
+    while True:
+        for name, symbol in PAIRS.items():
+            sig = check_pair(name, symbol)
+            if sig:
+                send(sig)
+            time.sleep(5)
+        if time.time() - last_heartbeat > 3600:
+            e = get_price("EURUSD")
+            g = get_price("GOLD")
+            gb = get_price("GBPUSD")
+            tm2 = datetime.now(SA_TZ).strftime("%H:%M")
+            hb = "Heartbeat v5.4 " + tm2 + " SA" + NL
+            hb = hb + "EURUSD: " + fmt(e, "EURUSD")
+            hb = hb + " | GOLD: " + fmt(g, "GOLD")
+            hb = hb + " | GBPUSD: " + fmt(gb, "GBPUSD")
+            send(hb)
+            last_heartbeat = time.time()
+        time.sleep(900)
+
+if __name__ == "__main__":
+    main()
